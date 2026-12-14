@@ -6,4 +6,8 @@ function multiplicar(a, b) {
   return a * b;
 }
 
-module.exports = { sumar, multiplicar };
+function restar(a, b) {
+  return Number(a) - Number(b);
+}
+
+module.exports = { sumar, multiplicar, restar };
