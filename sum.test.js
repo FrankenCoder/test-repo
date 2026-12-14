@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { sumar, multiplicar, restar, dividir } = require('./sum');
+const { sumar, multiplicar, restar, dividir, potencia } = require('./sum');
 
 test('suma dos números', () => {
   assert.equal(sumar(2, 3), 5);
@@ -20,6 +20,14 @@ test('resta dos números', () => {
 
 test('resta números pasados como texto', () => {
   assert.equal(restar('5', '3'), 2);
+});
+
+test('eleva un número a una potencia', () => {
+  assert.equal(potencia(2, 3), 8);
+});
+
+test('eleva números pasados como texto a una potencia', () => {
+  assert.equal(potencia('2', '3'), 8);
 });
 
 test('divide dos números', () => {

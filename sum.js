@@ -18,4 +18,8 @@ function dividir(a, b) {
   return Number(a) / divisor;
 }
 
-module.exports = { sumar, multiplicar, restar, dividir };
+function potencia(a, b) {
+  return Number(a) ** Number(b);
+}
+
+module.exports = { sumar, multiplicar, restar, dividir, potencia };
