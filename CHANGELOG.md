@@ -10,3 +10,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 - **feat: añadir función `multiplicar` y su test** — nivel N1 · Ref: FAB-2026-12-13-N1-001 · commit 83a7111
 - **docs: README.md con descripción del módulo `sum.js` y cómo ejecutar los tests** — nivel N1 · Ref: FAB-2026-12-14-N1-001
+
+### Fixed
+
+- **fix: `sumar` convierte los argumentos a número antes de sumar** — nivel N1 · Ref: FAB-2026-12-14-N1-002 · commit ee08d3e
