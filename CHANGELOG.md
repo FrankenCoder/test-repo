@@ -13,4 +13,4 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 ### Fixed
 
-- **fix: `sumar` convierte los argumentos a número antes de sumar** — nivel N1 · Ref: FAB-2026-12-14-N1-002 · commit ee08d3e
+- **fix: `sumar` convierte los argumentos a número antes de sumar** — nivel N1 · Ref: FAB-2026-12-14-N1-002 · commit a15db8b
