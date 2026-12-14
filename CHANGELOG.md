@@ -8,6 +8,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 ### Added
 
+- **feat: añadir función `dividir` con validación de división por cero y sus tests** — nivel N1 · Ref: FAB-2026-12-14-N1-004 · commit 94b0cda
 - **feat: añadir función `restar` y su test** — nivel N1 · Ref: FAB-2026-12-14-N1-003 · commit 82b0756
 - **feat: añadir función `multiplicar` y su test** — nivel N1 · Ref: FAB-2026-12-13-N1-001 · commit 83a7111
 - **docs: README.md con descripción del módulo `sum.js` y cómo ejecutar los tests** — nivel N1 · Ref: FAB-2026-12-14-N1-001
