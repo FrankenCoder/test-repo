@@ -8,6 +8,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 ### Added
 
+- **feat: añadir API de objeto `calculadora` manteniendo los exports nombrados, con tests, README y ADR** — nivel N2 · Ref: FAB-2026-12-19-N2-002 · commit 5921715 · ADR 0003
 - **feat: añadir `redondear` y `formatear` con big.js (HALF_UP), tests y documentación** — nivel N2 · Ref: FAB-2026-12-18-N2-007 · commit 7da75eb
 - **feat: añadir función `potencia` y su test** — nivel N1 · Ref: FAB-2026-12-14-N1-005 · commit 2ea0802
 - **feat: añadir función `dividir` con validación de división por cero y sus tests** — nivel N1 · Ref: FAB-2026-12-14-N1-004 · commit 94b0cda
