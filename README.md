@@ -34,6 +34,29 @@ formatear(1.005, 2); // "1.01"
 formatear(1, 2);     // "1.00"
 ```
 
+## API de objeto `calculadora`
+
+Además de los exports nombrados, el paquete expone un objeto `calculadora` que agrupa las cinco operaciones aritméticas, para quienes prefieren una API agrupada:
+
+```js
+import { calculadora } from './src/index.js';
+
+calculadora.sumar(2, 3);        // 5
+calculadora.restar(5, 3);       // 2
+calculadora.multiplicar(2, 3);  // 6
+calculadora.dividir(6, 2);      // 3
+calculadora.potencia(2, 3);     // 8
+```
+
+Ambas formas son equivalentes y coexisten por compatibilidad hacia atrás: los exports nombrados (`sumar`, `restar`, `multiplicar`, `dividir`, `potencia`, `redondear`, `formatear`) siguen disponibles y no cambian de semántica.
+
+```js
+import { sumar, calculadora } from './src/index.js';
+
+sumar(2, 3);              // 5
+calculadora.sumar(2, 3);  // 5
+```
+
 ## Tests
 
 Los tests usan el runner integrado de Node.js (`node:test`) con `node:assert`, en los archivos `*.test.js`. El runner funciona igual con ESM; no requiere configuración adicional.
