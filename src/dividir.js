@@ -1,4 +1,4 @@
-const { validarOperandos } = require('./validar');
+import { validarOperandos } from './validar.js';
 
 function dividir(a, b) {
   const [x, divisor] = validarOperandos(a, b);
@@ -8,4 +8,4 @@ function dividir(a, b) {
   return x / divisor;
 }
 
-module.exports = { dividir };
+export { dividir };

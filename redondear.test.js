@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert');
-const { redondear, formatear } = require('./src/index.js');
+import test from 'node:test';
+import assert from 'node:assert';
+import { redondear, formatear } from './src/index.js';
 
 test('redondear(1.005, 2) === 1.01 (HALF_UP, evita error de float)', () => {
   assert.strictEqual(redondear(1.005, 2), 1.01);

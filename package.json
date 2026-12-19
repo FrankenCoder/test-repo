@@ -1,6 +1,7 @@
 {
   "name": "fab-test",
   "version": "0.1.0",
+  "type": "module",
   "scripts": { "test": "node --test" },
   "dependencies": {
     "big.js": "7.0.1"

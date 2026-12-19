@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert');
-const { sumar, multiplicar, restar, dividir, potencia } = require('./src/index.js');
+import test from 'node:test';
+import assert from 'node:assert';
+import { sumar, multiplicar, restar, dividir, potencia } from './src/index.js';
 
 test('suma dos números', () => {
   assert.equal(sumar(2, 3), 5);
