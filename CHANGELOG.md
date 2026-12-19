@@ -17,6 +17,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 ### Changed
 
+- **refactor!: migrar el paquete a ES modules (ESM-only, sin soporte CommonJS)** — nivel N3 · Ref: FAB-2026-12-19-N3-001 · commit 7559bad · ADR 0002
 - **refactor: dividir el módulo principal en módulos por responsabilidad bajo `src/`** — nivel N2 · Ref: FAB-2026-12-18-N2-006 · commit ddb9a98
 
 ### Fixed
