@@ -12,9 +12,29 @@ const { sumar } = require('./sum');
 sumar(2, 3); // 5
 ```
 
+## Módulo `redondear` / `formatear`
+
+`src/redondear.js` exporta `redondear(numero, decimales)`, que devuelve un `number` redondeado a `decimales` posiciones decimales usando redondeo HALF_UP (mitad hacia arriba, alejándose de cero). Evita el error clásico de coma flotante (`1.005` → `1.01`, no `1.00`).
+
+```js
+const { redondear } = require('./src/index.js');
+
+redondear(1.005, 2);     // 1.01
+redondear(0.1 + 0.2, 2); // 0.3
+```
+
+`src/formatear.js` exporta `formatear(numero, decimales)`, que devuelve un **string** con exactamente `decimales` posiciones decimales, aplicando el mismo redondeo HALF_UP.
+
+```js
+const { formatear } = require('./src/index.js');
+
+formatear(1.005, 2); // "1.01"
+formatear(1, 2);     // "1.00"
+```
+
 ## Tests
 
-Los tests usan el runner integrado de Node.js (`node:test`) con `node:assert`, en el archivo `sum.test.js`.
+Los tests usan el runner integrado de Node.js (`node:test`) con `node:assert`, en los archivos `*.test.js`.
 
 ```sh
 npm test

@@ -1,5 +1,8 @@
 {
   "name": "fab-test",
   "version": "0.1.0",
-  "scripts": { "test": "node --test" }
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "big.js": "7.0.1"
+  }
 }
