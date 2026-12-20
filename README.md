@@ -48,7 +48,7 @@ calculadora.dividir(6, 2);      // 3
 calculadora.potencia(2, 3);     // 8
 ```
 
-Ambas formas son equivalentes y coexisten por compatibilidad hacia atrás: los exports nombrados (`sumar`, `restar`, `multiplicar`, `dividir`, `potencia`, `redondear`, `formatear`) siguen disponibles y no cambian de semántica.
+Ambas formas producen los mismos resultados para las cinco operaciones aritméticas y coexisten por compatibilidad hacia atrás: los exports nombrados (`sumar`, `restar`, `multiplicar`, `dividir`, `potencia`, `redondear`, `formatear`) siguen disponibles y no cambian de semántica. No son la misma función: `calculadora.sumar !== sumar`, y solo la superficie del objeto `calculadora` registra en el historial (ver sección "Historial de operaciones" y ADR 0004).
 
 ```js
 import { sumar, calculadora } from './src/index.js';
@@ -56,6 +56,40 @@ import { sumar, calculadora } from './src/index.js';
 sumar(2, 3);              // 5
 calculadora.sumar(2, 3);  // 5
 ```
+
+## Historial de operaciones
+
+Cada operación invocada a través del objeto `calculadora` queda registrada en un historial en memoria. Los exports nombrados (`sumar`, `restar`, …) son funciones puras y **no** registran (asimetría documentada en el ADR 0004).
+
+```js
+import { calculadora, obtenerHistorial, limpiarHistorial, configurarLimiteHistorial } from './src/index.js';
+
+calculadora.sumar(2, 3);
+calculadora.restar(5, 3);
+
+obtenerHistorial();
+// [
+//   { operacion: 'sumar', operandos: [2, 3], resultado: 5, fecha: '2026-...' },
+//   { operacion: 'restar', operandos: [5, 3], resultado: 2, fecha: '2026-...' },
+// ]
+```
+
+API:
+
+- `obtenerHistorial()` → copia defensiva del historial: array nuevo, entradas nuevas y `operandos` copiados. Orden cronológico (la más antigua primero).
+- `limpiarHistorial()` → vacía las entradas; conserva el límite configurado. No devuelve valor.
+- `configurarLimiteHistorial(limite)` → fija el máximo de entradas (por defecto 100). Solo acepta enteros positivos; cualquier otro valor lanza `RangeError('El límite debe ser un entero positivo')` sin alterar el límite vigente. Al reducir por debajo del tamaño actual recorta de inmediato las más antiguas; ampliar no recupera lo descartado. No devuelve valor.
+
+Forma del registro (cuatro campos exactos):
+
+- `operacion`: nombre del método (`'sumar'`, `'restar'`, `'multiplicar'`, `'dividir'`, `'potencia'`).
+- `operandos`: array con los argumentos **originales** tal como se recibieron, sin normalizar (p. ej. `calculadora.sumar('2', '3')` → `operandos: ['2', '3']`).
+- `resultado`: valor devuelto por la operación.
+- `fecha`: string ISO 8601 UTC (`new Date().toISOString()`).
+
+Límite y FIFO: al alcanzar el techo se descarta la entrada más antigua antes de insertar la nueva. Las operaciones que lanzan (p. ej. `dividir(1, 0)`) no se registran y el error se propaga al llamador.
+
+El historial es estado de módulo (singleton) en memoria: se pierde al reiniciar el proceso y es compartido por todos los importadores. Ver ADR 0004.
 
 ## Tests
 

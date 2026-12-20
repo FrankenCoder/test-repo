@@ -6,3 +6,4 @@ export { potencia } from './potencia.js';
 export { redondear } from './redondear.js';
 export { formatear } from './formatear.js';
 export { calculadora } from './calculadora.js';
+export { obtenerHistorial, limpiarHistorial, configurarLimiteHistorial } from './historial.js';
