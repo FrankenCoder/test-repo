@@ -8,6 +8,7 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-1.1.
 
 ### Added
 
+- **feat: añadir historial de operaciones con límite configurable (`obtenerHistorial`, `limpiarHistorial`, `configurarLimiteHistorial`), tests y README** — nivel N3 · Ref: FAB-2026-12-19-N3-003 · commit 172977b · ADR 0004
 - **feat: añadir API de objeto `calculadora` manteniendo los exports nombrados, con tests, README y ADR** — nivel N2 · Ref: FAB-2026-12-19-N2-002 · commit 5921715 · ADR 0003
 - **feat: añadir `redondear` y `formatear` con big.js (HALF_UP), tests y documentación** — nivel N2 · Ref: FAB-2026-12-18-N2-007 · commit 7da75eb
 - **feat: añadir función `potencia` y su test** — nivel N1 · Ref: FAB-2026-12-14-N1-005 · commit 2ea0802
